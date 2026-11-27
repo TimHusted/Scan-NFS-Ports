@@ -47,10 +47,10 @@ unless it is within your authorized scope.
 
 ## Run the scan
 
-From the project directory, run:
+From the project directory, run (with sudo unless your user has access to raw network sockets - kinda a bad idea):
 
 ```bash
-bash scan-nfs
+sudo bash scan-nfs
 ```
 
 The script uses Nmap to check TCP port 2049 in the ranges listed in
