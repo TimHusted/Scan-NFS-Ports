@@ -1,0 +1,6 @@
+# list of targets, one entry per line
+# each entry can be an ip or range in CIDR
+# ex: 192.168.1.12
+# ex: 192.168.1.0/24
+
+192.168.1.0/24

@@ -1,0 +1,15 @@
+#!/bin/bash
+
+set -o pipefail
+
+# Create a file named networks.txt with one CIDR range per line (e.g., 192.168.1.0/24)
+TARGET_FILE="networks.txt"
+OUTPUT_FILE="nfs_hosts.txt"
+
+if ! nmap -p 2049 --open -n -T4 -iL "$TARGET_FILE" -oG - |
+    awk '/2049\/open/{print $2}' > "$OUTPUT_FILE"; then
+    echo "Error: Nmap scan failed; see the error above." >&2
+    exit 1
+fi
+
+echo "Scan complete. Found $(wc -l < "$OUTPUT_FILE") hosts with TCP 2049 open."
